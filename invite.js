@@ -28,6 +28,13 @@
     return server ? base + '?server=' + encodeURIComponent(server) : base;
   }
 
+  // The web player lives under /app/ on this same host. A static host has no
+  // rewrites, so a hard refresh inside the player is answered here: hand the
+  // path back to the player and send the browser to it.
+  function isAppPath(pathname) {
+    return /^\/app(\/|$)/.test(pathname || '');
+  }
+
   function show(location) {
     var code = codeFrom(location.pathname);
     var server = serverFrom(location.search);
@@ -49,7 +56,12 @@
   }
 
   if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
+    if (isAppPath(window.location.pathname)) {
+      try {
+        sessionStorage.setItem('tune13:path', window.location.pathname + window.location.search + window.location.hash);
+      } catch (e) {}
+      window.location.replace('/app/');
+    } else if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () { show(window.location); });
     } else {
       show(window.location);
@@ -58,6 +70,6 @@
 
   // For the tests that run this file under node.
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { codeFrom: codeFrom, serverFrom: serverFrom, deepLink: deepLink };
+    module.exports = { codeFrom: codeFrom, serverFrom: serverFrom, deepLink: deepLink, isAppPath: isAppPath };
   }
 })();

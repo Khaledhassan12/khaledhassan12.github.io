@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // The extension trusts https://bitchord.in only (web/extension/site.config.ts),
+      // so www goes there before anything loads, keeping its path and query.
+      if (location.hostname === 'www.bitchord.in') location.replace('https://bitchord.in' + location.pathname + location.search + location.hash);
+      // A static host has no rewrites, so a hard refresh on a sub-route is answered
+      // by that host's 404 page, which leaves the path here before sending the
+      // browser to the app's root. Putting it back before the router boots keeps
+      // the address the listener typed.
+      try {
+        var stashedPath = sessionStorage.getItem('tune13:path');
+        if (stashedPath) {
+          sessionStorage.removeItem('tune13:path');
+          history.replaceState(null, '', stashedPath);
+        }
+      } catch {}
+      try {
+        var t = localStorage.getItem('tune13:theme');
+        // Dark unless the listener chose otherwise; "system" follows the OS.
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        else if (t !== 'light') t = 'dark';
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1f1f1f" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <title>TUNE 13</title>
+    <link rel="icon" type="image/svg+xml" href="/app/favicon.svg" />
+    <!-- DM Sans is the app's typeface (web/docs/apple-music-dom.md, "Font"). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&display=swap"
+    />
+    <script type="module" crossorigin src="/app/assets/index-31MG2wdM.js"></script>
+    <link rel="modulepreload" crossorigin href="/app/assets/rolldown-runtime-COiEfhsA.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/react-Dm4kInid.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/useExtension-vgfEeHkn.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/preload-helper-yvApXQsr.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/bridge-Bgkf5gsE.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/trackLog-D3IXDY4n.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/innertube-ClVKTHdT.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/createLucideIcon-B1SVKVR3.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/PageHeader-isrGP_EK.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/trackMatcher-DHI4uiRL.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/api-Aw659XAv.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/queries-CVQP4F7s.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/react-dom-DZJON9t6.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/Menu-DAE81RtS.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/chevron-right-Dfm4FgCW.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/copy-Bqg8_UvM.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/builder-Ch2mi_rN.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/format-CzlEZsn6.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/player-ebY66zxW.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/canvas-cmtdqDPV.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/desktop-9VUS6JQH.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/http-DHsIeKQO.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/store-BYDkzXdF.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/media-BpRNVNEb.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/resolve-BfrttCxE.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/resolver-BPe4eS2W.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/fetchAudio-DDjHtrzM.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/premium-Rz75EDuY.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/toast-BaiaXmra.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/versionSwitch-B_tZAIv-.js">
+    <link rel="stylesheet" crossorigin href="/app/assets/index-Dttbr3W-.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
