@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "khaled.hassan.tune13",
+      "sha256_cert_fingerprints": [
+        "D6:DD:63:B0:13:96:6B:4F:A4:53:FD:98:AD:CE:CC:6F:E5:14:53:64:9F:48:B7:A7:60:2D:EB:3D:AC:EB:88:A0"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "khaled.hassan.tune13.tv",
+      "sha256_cert_fingerprints": [
+        "D6:DD:63:B0:13:96:6B:4F:A4:53:FD:98:AD:CE:CC:6F:E5:14:53:64:9F:48:B7:A7:60:2D:EB:3D:AC:EB:88:A0"
+      ]
+    }
+  }
+]
