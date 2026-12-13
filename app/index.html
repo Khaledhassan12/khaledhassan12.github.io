@@ -2,10 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- The canonical address of the player: this host, under /app/. -->
+    <link rel="canonical" href="https://khaledhassan12.github.io/app/" />
+    <meta property="og:url" content="https://khaledhassan12.github.io/app/" />
+    <meta property="og:site_name" content="Tune 13" />
     <script>
-      // The extension trusts https://bitchord.in only (web/extension/site.config.ts),
-      // so www goes there before anything loads, keeping its path and query.
-      if (location.hostname === 'www.bitchord.in') location.replace('https://bitchord.in' + location.pathname + location.search + location.hash);
       // A static host has no rewrites, so a hard refresh on a sub-route is answered
       // by that host's 404 page, which leaves the path here before sending the
       // browser to the app's root. Putting it back before the router boots keeps
@@ -38,7 +39,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&display=swap"
     />
-    <script type="module" crossorigin src="/app/assets/index-BF3DDttQ.js"></script>
+    <script type="module" crossorigin src="/app/assets/index-CANPz2RS.js"></script>
     <link rel="modulepreload" crossorigin href="/app/assets/rolldown-runtime-COiEfhsA.js">
     <link rel="modulepreload" crossorigin href="/app/assets/react-Dm4kInid.js">
     <link rel="modulepreload" crossorigin href="/app/assets/useExtension-vgfEeHkn.js">
@@ -57,8 +58,8 @@
     <link rel="modulepreload" crossorigin href="/app/assets/copy-Bqg8_UvM.js">
     <link rel="modulepreload" crossorigin href="/app/assets/builder-Ch2mi_rN.js">
     <link rel="modulepreload" crossorigin href="/app/assets/format-CzlEZsn6.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/player-Cc68qyDy.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/canvas-DpDxi6Zy.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/player-Cw-U0sG-.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/canvas-GtI_IO1e.js">
     <link rel="modulepreload" crossorigin href="/app/assets/desktop-9VUS6JQH.js">
     <link rel="modulepreload" crossorigin href="/app/assets/http-DHsIeKQO.js">
     <link rel="modulepreload" crossorigin href="/app/assets/store-BYDkzXdF.js">
