@@ -1,6 +1,8 @@
-// The invite page. GitHub Pages has no rewrites, so /invite/<CODE> is answered
-// by 404.html; this script reads the code out of the address and fills the page
-// in. Nothing is sent anywhere: no request, no counter, no storage.
+// The invite page. The current link is /invite/?c=<CODE>, a real file that the
+// static host answers with a 200. The older /invite/<CODE> links have no file
+// behind them and are answered by 404.html; both shapes land here. This script
+// reads the code out of the address and fills the page in. Nothing is sent
+// anywhere: no request, no counter, no storage.
 (function () {
   'use strict';
 
@@ -8,6 +10,18 @@
   function codeFrom(pathname) {
     var m = /^\/invite\/([A-Za-z0-9]{6})\/?$/.exec(pathname || '');
     return m ? m[1].toUpperCase() : null;
+  }
+
+  // The current link puts the code in the query of the invite page itself.
+  function codeFromQuery(pathname, search) {
+    if (!/^\/invite\/?$/.test(pathname || '')) return null;
+    var raw;
+    try {
+      raw = new URLSearchParams(search || '').get('c');
+    } catch (e) {
+      return null;
+    }
+    return raw && /^[A-Za-z0-9]{6}$/.test(raw) ? raw.toUpperCase() : null;
   }
 
   // A party can live on somebody's own server; the invite then names it.
@@ -36,7 +50,7 @@
   }
 
   function show(location) {
-    var code = codeFrom(location.pathname);
+    var code = codeFrom(location.pathname) || codeFromQuery(location.pathname, location.search);
     var server = serverFrom(location.search);
     var byId = function (id) { return document.getElementById(id); };
     var codeEl = byId('code');
@@ -70,6 +84,12 @@
 
   // For the tests that run this file under node.
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { codeFrom: codeFrom, serverFrom: serverFrom, deepLink: deepLink, isAppPath: isAppPath };
+    module.exports = {
+      codeFrom: codeFrom,
+      codeFromQuery: codeFromQuery,
+      serverFrom: serverFrom,
+      deepLink: deepLink,
+      isAppPath: isAppPath,
+    };
   }
 })();
